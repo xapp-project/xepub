@@ -7,7 +7,7 @@ install_data('xepub.svg',
   install_dir: join_paths(get_option('datadir'), 'icons', 'hicolor', 'scalable', 'apps'))
 
 i18n.merge_file(
-  input: 'xepub.desktop.in', output: 'xepub.desktop', type: 'desktop',
+  input: 'org.x.Xepub.desktop.in', output: 'org.x.Xepub.desktop', type: 'desktop',
   po_dir: join_paths(meson.project_source_root(), 'po'), install: true,
   install_dir: join_paths(get_option('datadir'), 'applications'))
 
