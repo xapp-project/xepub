@@ -5,6 +5,7 @@ the archive, which keeps the trust boundary small and avoids temporary files.
 """
 from __future__ import annotations
 
+import codecs
 import hashlib
 import html
 import mimetypes
@@ -38,6 +39,8 @@ _SCRIPT = re.compile(r"<\s*script\b[^>]*>.*?<\s*/\s*script\s*>|<\s*script\b[^>]*
 _EVENT = re.compile(r"\s+on[a-z][\w:-]*\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+)", re.I)
 _JS_URL = re.compile(r"(?P<a>\b(?:href|src)\s*=\s*)(?P<q>['\"]?)\s*(?:javascript|vbscript)\s*:[^\s>]*(?P=q)", re.I)
 _META_REFRESH = re.compile(r"<\s*meta\b(?=[^>]*http-equiv\s*=\s*['\"]?refresh\b)[^>]*>", re.I)
+# <?xml encoding="...">, <meta charset="..."> or content="...; charset=...", and CSS @charset "...".
+_DECLARED_CHARSET = re.compile(rb"""(?:\bencoding|\bcharset)\s*=\s*["']?([\w.:-]+)|@charset\s+["']([\w.:-]+)""", re.I)
 
 
 class EpubError(ValueError):
@@ -72,6 +75,34 @@ def normalize_path(base: str, target: str) -> str:
     if combined == ".." or combined.startswith("../") or combined.startswith("/"):
         raise EpubError("Archive path escapes the book")
     return combined
+
+
+def decode_text(data: bytes) -> str:
+    """Decode a book's HTML, CSS or SVG.
+
+    UTF-8 is tried before the declared charset because books often keep an
+    "iso-8859-1" label from an old template while actually being UTF-8.
+    """
+    if data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        return data.decode("utf-16", "replace")
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        pass
+    # Like browsers, read Latin-1 labels and unlabeled text as Windows-1252.
+    encoding = "cp1252"
+    match = _DECLARED_CHARSET.search(data[:1024])
+    if match:
+        try:
+            declared = codecs.lookup((match.group(1) or match.group(2)).decode("ascii")).name
+            if declared not in {"iso8859-1", "ascii", "utf-8"}:
+                encoding = declared
+        except LookupError:
+            pass
+    try:
+        return data.decode(encoding, "replace")
+    except LookupError:  # a codec such as "base64" that is not a text encoding
+        return data.decode("cp1252", "replace")
 
 
 def safe_xml(data: bytes, context: str) -> ET.Element:
@@ -238,7 +269,7 @@ class EpubBook:
             data = sanitize_xhtml(data, path).encode("utf-8")
             mime = "text/html"
         elif mime == "text/css":
-            data = sanitize_css(data.decode("utf-8", "replace"), path).encode("utf-8")
+            data = sanitize_css(decode_text(data), path).encode("utf-8")
         elif mime == "image/svg+xml":
             data = sanitize_svg(data).encode("utf-8")
         return data, mime
@@ -252,7 +283,7 @@ def sanitize_css(css: str, path: str = "") -> str:
 
 
 def sanitize_svg(data: bytes) -> str:
-    text = data.decode("utf-8", "replace")
+    text = decode_text(data)
     text = _SCRIPT.sub("", text)
     text = _EVENT.sub("", text)
     text = _JS_URL.sub(lambda m: m.group("a") + '"#"', text)
@@ -263,7 +294,7 @@ def sanitize_svg(data: bytes) -> str:
 
 
 def sanitize_xhtml(data: bytes, path: str) -> str:
-    text = data.decode("utf-8", "replace")
+    text = decode_text(data)
     text = _SCRIPT.sub("", text)
     text = _META_REFRESH.sub("", text)
     text = _EVENT.sub("", text)
@@ -300,6 +331,6 @@ class _TextExtractor(HTMLParser):
 def xhtml_text(data: bytes) -> str:
     """Extract searchable text without fetching or resolving any resources."""
     parser = _TextExtractor()
-    parser.feed(data.decode("utf-8", "replace"))
+    parser.feed(decode_text(data))
     parser.close()
     return " ".join(" ".join(parser.parts).split())
