@@ -65,7 +65,7 @@ class EpubTests(unittest.TestCase):
     def test_active_content_is_removed_and_csp_added(self):
         book = EpubBook(self.path); body, mime = book.resource("OPS/chapter.xhtml")
         text = body.decode()
-        self.assertEqual(mime, "text/html")
+        self.assertEqual(mime, "text/html; charset=utf-8")
         self.assertNotIn("<script", text.lower()); self.assertNotIn("onload", text.lower())
         self.assertNotIn("javascript:", text.lower()); self.assertIn("Content-Security-Policy", text)
         self.assertIn("base-uri xepub:", text)

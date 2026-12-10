@@ -267,11 +267,13 @@ class EpubBook:
         mime = item.media_type if item else (mimetypes.guess_type(path)[0] or "application/octet-stream")
         if mime in {"application/xhtml+xml", "text/html"}:
             data = sanitize_xhtml(data, path).encode("utf-8")
-            mime = "text/html"
+            mime = "text/html; charset=utf-8"
         elif mime == "text/css":
             data = sanitize_css(decode_text(data), path).encode("utf-8")
+            mime = "text/css; charset=utf-8"
         elif mime == "image/svg+xml":
             data = sanitize_svg(data).encode("utf-8")
+            mime = "image/svg+xml; charset=utf-8"
         return data, mime
 
 
