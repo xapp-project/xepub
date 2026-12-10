@@ -1,3 +1,10 @@
+xepub (1.0.8) adrien; urgency=medium
+
+  * Display books written in Latin-1 or UTF-16 correctly
+  * Fix accented characters shown as garbage
+
+ -- Clement Lefebvre <root@linuxmint.com>  Thu, 10 Dec 2026 10:18:21 +0000
+
 xepub (1.0.7) adrien; urgency=medium
 
   [ Michael Webster ]
