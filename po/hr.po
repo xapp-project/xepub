@@ -8,14 +8,14 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2026-09-23 12:47+0100\n"
-"PO-Revision-Date: 2026-11-21 11:10+0000\n"
+"PO-Revision-Date: 2026-11-26 17:09+0000\n"
 "Last-Translator: Niko Košćina <nikokoscina@icloud.com>\n"
 "Language-Team: Croatian <hr@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:50+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: data/xepub.desktop.in:2 xepub/main.py:23 xepub/window.py:1477
 msgid "Book Reader"
@@ -132,7 +132,7 @@ msgstr "Zumiranje (%)"
 
 #: xepub/preferences.py:78
 msgid "Use book styling"
-msgstr ""
+msgstr "Koristite stiliziranje knjiga"
 
 #: xepub/preferences.py:93
 msgid "Left"
@@ -160,7 +160,7 @@ msgstr "Centriranje"
 
 #: xepub/preferences.py:102
 msgid "Custom typography"
-msgstr ""
+msgstr "Prilagođena tipografija"
 
 #: xepub/preferences.py:117
 msgid "Reset to Defaults"
@@ -168,7 +168,7 @@ msgstr "Vrati na izvorno"
 
 #: xepub/preferences.py:157
 msgid "Search engines used for selected words"
-msgstr ""
+msgstr "Tražilice korištene za odrabrane riječi"
 
 #: xepub/preferences.py:173
 msgid "Add"
@@ -209,7 +209,7 @@ msgstr "URL"
 #: xepub/preferences.py:264
 #, python-brace-format
 msgid "Use {text} where the selected text should appear."
-msgstr ""
+msgstr "Koristite {text} gdje bi trebao biti izabran tekst."
 
 #: xepub/window.py:155
 msgid "Book Information"
@@ -245,7 +245,7 @@ msgstr "Mogućnosti pretrage"
 
 #: xepub/window.py:209
 msgid "Enter search terms"
-msgstr ""
+msgstr "Upišite pojmove za pretragu"
 
 #: xepub/window.py:212
 msgid "No results"
@@ -278,7 +278,7 @@ msgstr "Otvori u pregledniku"
 #: xepub/window.py:900
 #, python-format
 msgid "%(chapter)s · Page %(page)d of %(pages)d · %(progress)d%%"
-msgstr ""
+msgstr "%(chapter)s · Stranica %(page)d of %(pages)d · %(progress)d%%"
 
 #: xepub/window.py:992
 msgid "Go Back"
